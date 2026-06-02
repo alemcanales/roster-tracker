@@ -159,7 +159,38 @@
       font-weight: 700;
       border-radius: 20px;
       padding: 2px 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
     }
+    .cap-badge:hover { background: #239e63; }
+    .cap-edit-wrap {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .cap-input {
+      width: 44px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      outline: none;
+    }
+    .cap-input:focus { background: rgba(255,255,255,0.3); }
+    .cap-confirm {
+      background: rgba(255,255,255,0.25);
+      border: none;
+      border-radius: 4px;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .cap-confirm:hover { background: rgba(255,255,255,0.4); }
     .loc-card-body { padding: 6px 0 8px; }
 
     /* ── Band group ───────────────────────────────── */
@@ -718,7 +749,8 @@ function render() {
 }
 
 function coreCap(loc) {
-  return DATA.roster.filter(p => p.location === loc && p.band === 'band-89').length;
+  // Use manual override if set, otherwise count band-89 people
+  return DATA.meta.caps?.[loc] ?? DATA.roster.filter(p => p.location === loc && p.band === 'band-89').length;
 }
 
 function renderLocations() {
@@ -763,7 +795,7 @@ function renderLocations() {
     card.innerHTML = `
       <div class="loc-card-header">
         <span class="loc-name">📍 ${locName}</span>
-        <span class="cap-badge">8/9 Cap: ${coreCap(locName)}</span>
+        <span class="cap-badge" onclick="editCap(this, '${locName}')" title="Click to edit cap">8/9 Cap: ${coreCap(locName)}</span>
       </div>
       <div class="loc-card-body">${bodyHTML}</div>`;
     grid.appendChild(card);
@@ -1028,6 +1060,33 @@ function removeHold(id) {
   DATA.hold = DATA.hold.filter(p => p.id !== id);
   render(); saveData();
   toast(`🗑 ${person.name} removed from Hold`);
+}
+
+/* ═══════════════════════════════════════════════════
+   EDIT CAP  (click badge → inline input)
+═══════════════════════════════════════════════════ */
+function editCap(badge, locName) {
+  const current = coreCap(locName);
+  badge.outerHTML = `
+    <span class="cap-edit-wrap">
+      <input class="cap-input" id="capInput_${locName.replace(/\s/g,'_')}"
+        type="number" min="0" max="999" value="${current}"
+        onkeydown="if(event.key==='Enter')saveCap(this,'${locName}');if(event.key==='Escape')renderLocations();"
+        onclick="event.stopPropagation()"/>
+      <button class="cap-confirm" onclick="saveCap(this.previousElementSibling,'${locName}')">✓</button>
+    </span>`;
+  const input = document.getElementById('capInput_' + locName.replace(/\s/g,'_'));
+  if (input) { input.focus(); input.select(); }
+}
+
+function saveCap(input, locName) {
+  const val = parseInt(input.value);
+  if (isNaN(val) || val < 0) { renderLocations(); return; }
+  if (!DATA.meta.caps) DATA.meta.caps = {};
+  DATA.meta.caps[locName] = val;
+  renderLocations();
+  saveData();
+  toast(`✅ ${locName} cap set to ${val}`);
 }
 
 /* ═══════════════════════════════════════════════════
