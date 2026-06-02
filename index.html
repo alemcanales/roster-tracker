@@ -748,9 +748,12 @@ function render() {
   document.getElementById('tokenBanner').classList.toggle('hidden', !!s.token);
 }
 
-function coreCap(loc) {
-  // Use manual override if set, otherwise count band-89 people
-  return DATA.meta.caps?.[loc] ?? DATA.roster.filter(p => p.location === loc && p.band === 'band-89').length;
+function storeCount(loc) {
+  return DATA.roster.filter(p => p.location === loc).length;
+}
+
+function capTarget(loc) {
+  return DATA.meta.caps?.[loc] ?? 0;
 }
 
 function renderLocations() {
@@ -795,7 +798,7 @@ function renderLocations() {
     card.innerHTML = `
       <div class="loc-card-header">
         <span class="loc-name">📍 ${locName}</span>
-        <span class="cap-badge" onclick="editCap(this, '${locName}')" title="Click to edit cap">8/9 Cap: ${coreCap(locName)}</span>
+        <span class="cap-badge" onclick="editCap(this, '${locName}')" title="Click to edit target">${storeCount(locName)}/${capTarget(locName)}</span>
       </div>
       <div class="loc-card-body">${bodyHTML}</div>`;
     grid.appendChild(card);
@@ -1066,16 +1069,19 @@ function removeHold(id) {
    EDIT CAP  (click badge → inline input)
 ═══════════════════════════════════════════════════ */
 function editCap(badge, locName) {
-  const current = coreCap(locName);
+  const count  = storeCount(locName);
+  const target = capTarget(locName);
+  const safeId = locName.replace(/\s/g,'_');
   badge.outerHTML = `
     <span class="cap-edit-wrap">
-      <input class="cap-input" id="capInput_${locName.replace(/\s/g,'_')}"
-        type="number" min="0" max="999" value="${current}"
+      <span style="color:rgba(255,255,255,0.7);font-size:10px;font-weight:700;">${count}/</span>
+      <input class="cap-input" id="capInput_${safeId}"
+        type="number" min="0" max="999" value="${target}"
         onkeydown="if(event.key==='Enter')saveCap(this,'${locName}');if(event.key==='Escape')renderLocations();"
         onclick="event.stopPropagation()"/>
       <button class="cap-confirm" onclick="saveCap(this.previousElementSibling,'${locName}')">✓</button>
     </span>`;
-  const input = document.getElementById('capInput_' + locName.replace(/\s/g,'_'));
+  const input = document.getElementById('capInput_' + safeId);
   if (input) { input.focus(); input.select(); }
 }
 
@@ -1086,7 +1092,7 @@ function saveCap(input, locName) {
   DATA.meta.caps[locName] = val;
   renderLocations();
   saveData();
-  toast(`✅ ${locName} cap set to ${val}`);
+  toast(`✅ ${locName} target set to ${storeCount(locName)}/${val}`);
 }
 
 /* ═══════════════════════════════════════════════════
