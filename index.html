@@ -343,19 +343,7 @@
   <button class="btn btn-sm" style="background:#eee;color:#333" onclick="dismissBanner()">Not now</button>
 </div>
 
-<!-- ── Filter bar ──────────────────────────────────────────────────────────── -->
-<div class="filterbar">
-  <label>Filter:</label>
-  <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
-  <button class="filter-btn" onclick="setFilter('band-99',this)">💛 9/6</button>
-  <button class="filter-btn" onclick="setFilter('band-823',this)">🩷 8/23</button>
-  <button class="filter-btn" onclick="setFilter('band-actual',this)">🟠 Actual</button>
-  <button class="filter-btn" onclick="setFilter('band-89',this)">💚 8/9</button>
-  <button class="filter-btn" onclick="setFilter('band-726',this)">💙 7/26</button>
-  <button class="filter-btn" onclick="setFilter('band-712',this)">💜 7/12</button>
-  <button class="filter-btn" onclick="setFilter('band-custom',this)">🗓 Custom</button>
-  <button class="filter-btn" onclick="setFilter('band-hold',this)">⬜ Hold</button>
-</div>
+<!-- ── Filter bar removed per request ──────────────────────────────────────── -->
 
 <!-- ── Main ────────────────────────────────────────────────────────────────── -->
 <div class="main">
@@ -393,25 +381,12 @@
     <div class="field">
       <label>Start Date</label>
       <div class="date-input-group">
-        <input type="date" id="addDatePicker" onchange="syncDateFromPicker('add')"/>
+        <input type="date" id="addDatePicker"/>
         <button class="toggle-date-mode" onclick="toggleDateMode('add')" id="addDateToggle" title="Switch to free text">✏️</button>
         <input type="text" id="addDateText" placeholder="e.g. 8/9→8/23 actual"
-          style="display:none" oninput="syncDateFromText('add')"/>
+          style="display:none"/>
       </div>
       <div class="hint">Pick from calendar or click ✏️ to type a custom label</div>
-    </div>
-
-    <div class="field">
-      <label>Start Date Band <span style="color:#aaa;font-weight:400">(sets the row colour)</span></label>
-      <select id="addBand">
-        <option value="band-99">💛 9/6</option>
-        <option value="band-823">🩷 8/23</option>
-        <option value="band-actual">🟠 Actual</option>
-        <option value="band-89">💚 8/9</option>
-        <option value="band-726">💙 7/26</option>
-        <option value="band-712">💜 7/12</option>
-        <option value="band-custom">🗓 Custom / Other</option>
-      </select>
     </div>
 
     <div class="modal-actions">
@@ -496,24 +471,12 @@
       <div class="field">
         <label>Start Date</label>
         <div class="date-input-group">
-          <input type="date" id="moveDatePicker" onchange="syncDateFromPicker('move')"/>
+          <input type="date" id="moveDatePicker"/>
           <button class="toggle-date-mode" onclick="toggleDateMode('move')" id="moveDateToggle" title="Switch to free text">✏️</button>
           <input type="text" id="moveDateText" placeholder="e.g. 8/9→8/23 actual"
-            style="display:none" oninput="syncDateFromText('move')"/>
+            style="display:none"/>
         </div>
         <div class="hint">Pick from calendar or click ✏️ to type a custom label</div>
-      </div>
-      <div class="field">
-        <label>Start Date Band</label>
-        <select id="moveBand">
-          <option value="band-99">💛 9/6</option>
-          <option value="band-823">🩷 8/23</option>
-          <option value="band-actual">🟠 Actual</option>
-          <option value="band-89">💚 8/9</option>
-          <option value="band-726">💙 7/26</option>
-          <option value="band-712">💜 7/12</option>
-          <option value="band-custom">🗓 Custom / Other</option>
-        </select>
       </div>
       <div class="modal-actions">
         <button class="btn" style="background:#eee;color:#333" onclick="closeModals()">Cancel</button>
@@ -872,6 +835,21 @@ function setFilter(band, btn) {
 }
 
 /* ═══════════════════════════════════════════════════
+   AUTO-DETECT BAND FROM DATE STRING
+═══════════════════════════════════════════════════ */
+function dateToBand(date) {
+  if (!date) return 'band-custom';
+  const d = date.toLowerCase();
+  if (d.includes('actual'))  return 'band-actual';
+  if (d.startsWith('9/6'))   return 'band-99';
+  if (d.startsWith('8/23'))  return 'band-823';
+  if (d.startsWith('8/9'))   return 'band-89';
+  if (d.startsWith('7/26'))  return 'band-726';
+  if (d.startsWith('7/12'))  return 'band-712';
+  return 'band-custom';
+}
+
+/* ═══════════════════════════════════════════════════
    ADD PERSON
 ═══════════════════════════════════════════════════ */
 function openAddModal() {
@@ -885,9 +863,10 @@ function openAddModal() {
 function submitAddPerson() {
   const name     = document.getElementById('addName').value.trim();
   const location = document.getElementById('addLocation').value;
-  const band     = document.getElementById('addBand').value;
-  const date     = getDateValue('add') || BAND_LABEL[band];
-  if (!name) { toast('⚠️ Please enter a name'); return; }
+  const date     = getDateValue('add');
+  if (!name)  { toast('⚠️ Please enter a name'); return; }
+  if (!date)  { toast('⚠️ Please select a start date'); return; }
+  const band = dateToBand(date);
   DATA.roster.push({ id: DATA.meta.nextId++, name, location, date, band });
   closeModals();
   render();
@@ -996,8 +975,9 @@ function submitMoveToRoster() {
   if (!checked) { toast('⚠️ Select a person first'); return; }
   const id       = parseInt(checked.value);
   const location = document.getElementById('moveToLoc').value;
-  const band     = document.getElementById('moveBand').value;
-  const date     = getDateValue('move') || BAND_LABEL[band];
+  const date     = getDateValue('move');
+  if (!date) { toast('⚠️ Please select a start date'); return; }
+  const band = dateToBand(date);
 
   const idx = DATA.hold.findIndex(p => p.id === id);
   if (idx === -1) return;
