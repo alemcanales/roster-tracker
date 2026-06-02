@@ -8,11 +8,19 @@
     "Highland Village",
     "Baybrook"
   ],
-  "roster": [],
+  "roster": [
+    {
+      "id": 1,
+      "name": "Alejandro Marin",
+      "location": "Memorial City",
+      "date": "6/24/2026",
+      "band": "band-custom"
+    }
+  ],
   "hold": [],
   "meta": {
     "lastUpdated": "2026-06-02",
-    "nextId": 1,
+    "nextId": 2,
     "caps": {
       "Memorial City": 5,
       "Houston Galleria": 5
