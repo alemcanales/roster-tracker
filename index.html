@@ -8,13 +8,13 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:      #f0f2f5;
-      --card:    #ffffff;
-      --border:  #e0e4ea;
-      --header:  #1a1d21;
-      --accent:  #1264a3;
-      --radius:  10px;
-      --shadow:  0 2px 12px rgba(0,0,0,0.08);
+      --bg:     #f0f2f5;
+      --card:   #ffffff;
+      --border: #e0e4ea;
+      --header: #1a1d21;
+      --accent: #1264a3;
+      --radius: 10px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
     }
 
     body {
@@ -59,6 +59,8 @@
     .btn-primary:hover { background: #0d4f82; }
     .btn-success { background: #2eb67d; color: white; }
     .btn-success:hover { background: #27a06b; }
+    .btn-warning { background: #f4a72b; color: white; }
+    .btn-warning:hover { background: #d4891a; }
     .btn-danger  { background: #e01e5a; color: white; }
     .btn-danger:hover  { background: #b01648; }
     .btn-ghost   { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
@@ -73,12 +75,12 @@
       font-weight: 600;
       transition: all 0.3s;
     }
-    #saveStatus.idle    { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); }
-    #saveStatus.saving  { background: #f4a72b22; color: #f4a72b; }
-    #saveStatus.saved   { background: #2eb67d22; color: #2eb67d; }
-    #saveStatus.error   { background: #e01e5a22; color: #e01e5a; }
+    #saveStatus.idle   { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); }
+    #saveStatus.saving { background: #f4a72b22; color: #f4a72b; }
+    #saveStatus.saved  { background: #2eb67d22; color: #2eb67d; }
+    #saveStatus.error  { background: #e01e5a22; color: #e01e5a; }
 
-    /* ── GitHub token banner ──────────────────────── */
+    /* ── Token banner ─────────────────────────────── */
     #tokenBanner {
       background: #fff8e1;
       border-bottom: 1px solid #ffe082;
@@ -124,7 +126,7 @@
     .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
     .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
 
-    /* ── Main grid ────────────────────────────────── */
+    /* ── Main ─────────────────────────────────────── */
     .main { padding: 20px; }
     .grid {
       display: grid;
@@ -174,53 +176,31 @@
       align-items: center;
       padding: 3px 12px;
       gap: 7px;
-      cursor: default;
     }
     .person-row:hover { background: #f7f8fa; }
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .pname { flex: 1; font-size: 11.5px; }
-    .pdate { font-size: 10px; color: #999; }
-    .person-actions { display: none; gap: 3px; }
+    .pdate { font-size: 10px; color: #999; white-space: nowrap; }
+    .person-actions { display: none; gap: 3px; flex-shrink: 0; }
     .person-row:hover .person-actions { display: flex; }
 
-    /* dot colours */
-    .d-99     { background: #f4a72b; }
-    .d-823    { background: #e91e8c; }
-    .d-actual { background: #ff7043; }
-    .d-89     { background: #2eb67d; }
-    .d-726    { background: #1264a3; }
-    .d-712    { background: #9c27b0; }
+    /* dot / tint colours */
+    .d-823    { background: #e91e8c; } .tint-823    { background: #fce4ec; }
+    .d-99     { background: #f4a72b; } .tint-99     { background: #fffde7; }
+    .d-actual { background: #ff7043; } .tint-actual { background: #fff3e0; }
+    .d-89     { background: #2eb67d; } .tint-89     { background: #e8f5e9; }
+    .d-726    { background: #1264a3; } .tint-726    { background: #e3f2fd; }
+    .d-712    { background: #9c27b0; } .tint-712    { background: #f3e5f5; }
+    .d-custom { background: #607d8b; } .tint-custom { background: #eceff1; }
     .d-hold   { background: #9e9e9e; }
 
-    /* row tints */
-    .tint-99     { background: #fffde7; }
-    .tint-823    { background: #fce4ec; }
-    .tint-actual { background: #fff3e0; }
-    .tint-89     { background: #e8f5e9; }
-    .tint-726    { background: #e3f2fd; }
-    .tint-712    { background: #f3e5f5; }
-
-    /* ── Add person row ───────────────────────────── */
-    .add-row {
-      display: flex;
-      align-items: center;
-      padding: 5px 12px;
-      gap: 5px;
-      border-top: 1px dashed var(--border);
-      margin-top: 4px;
-    }
-    .add-row input, .add-row select {
-      padding: 3px 7px;
-      border-radius: 5px;
-      border: 1px solid #ddd;
+    /* empty state */
+    .empty-loc {
+      padding: 16px 12px;
+      text-align: center;
+      color: #bbb;
       font-size: 11px;
-      font-family: inherit;
     }
-    .add-row input { flex: 1; min-width: 0; }
 
     /* ── Hold section ─────────────────────────────── */
     .hold-card {
@@ -242,8 +222,7 @@
     }
     .hold-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 0;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       padding: 10px 0;
     }
     .hold-col { padding: 6px 14px; border-right: 1px solid #f0f0f0; }
@@ -252,40 +231,34 @@
     .hold-person {
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 0;
-      font-size: 11.5px;
-      color: #444;
+      justify-content: space-between;
+      padding: 3px 0;
+      gap: 6px;
     }
-    .hold-person:hover { color: #e01e5a; cursor: pointer; }
+    .hold-person-name { font-size: 11.5px; color: #444; flex: 1; }
+    .hold-actions { display: none; gap: 3px; }
+    .hold-person:hover .hold-actions { display: flex; }
+    .hold-empty { padding: 14px 20px; color: #bbb; font-size: 11px; }
 
     /* ── Legend ───────────────────────────────────── */
     .legend {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-      padding: 0 0 16px;
-      font-size: 11px;
+      display: flex; gap: 14px; flex-wrap: wrap;
+      align-items: center; padding: 0 0 16px; font-size: 11px;
     }
     .legend-item { display: flex; align-items: center; gap: 5px; font-weight: 600; color: #555; }
 
     /* ── Modal ────────────────────────────────────── */
     .modal-overlay {
-      display: none;
-      position: fixed; inset: 0;
+      display: none; position: fixed; inset: 0;
       background: rgba(0,0,0,0.5);
-      z-index: 200;
-      justify-content: center;
-      align-items: center;
+      z-index: 200; justify-content: center; align-items: center;
     }
     .modal-overlay.open { display: flex; }
     .modal {
-      background: white;
-      border-radius: 12px;
-      padding: 24px;
-      width: 360px;
+      background: white; border-radius: 12px;
+      padding: 24px; width: 380px;
       box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      max-height: 90vh; overflow-y: auto;
     }
     .modal h2 { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
     .field { margin-bottom: 12px; }
@@ -295,7 +268,44 @@
       border-radius: 7px; border: 1px solid #ddd;
       font-size: 12px; font-family: inherit;
     }
+    .field input:focus, .field select:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(18,100,163,0.1);
+    }
+    .field .hint { font-size: 10px; color: #aaa; margin-top: 3px; }
+
+    /* Date input group — calendar picker + free text toggle */
+    .date-input-group { display: flex; gap: 6px; align-items: stretch; }
+    .date-input-group input[type="date"] { flex: 1; }
+    .date-input-group input[type="text"] { flex: 1; }
+    .toggle-date-mode {
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid #ddd;
+      background: #f5f5f5;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #555;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .toggle-date-mode:hover { background: #e8e8e8; }
+
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+    /* ── Move modal person list ───────────────────── */
+    .person-pick-list { max-height: 240px; overflow-y: auto; border: 1px solid #eee; border-radius: 7px; }
+    .person-pick-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 12px; cursor: pointer; border-bottom: 1px solid #f5f5f5;
+      transition: background 0.1s;
+    }
+    .person-pick-item:last-child { border-bottom: none; }
+    .person-pick-item:hover { background: #f0f7ff; }
+    .person-pick-item input[type="radio"] { accent-color: var(--accent); }
+    .pick-name { flex: 1; font-size: 12px; }
+    .pick-loc  { font-size: 10px; color: #aaa; }
 
     /* ── Toast ────────────────────────────────────── */
     #toast {
@@ -304,7 +314,7 @@
       padding: 10px 20px; border-radius: 8px;
       font-size: 13px; font-weight: 600;
       opacity: 0; transition: opacity 0.3s;
-      z-index: 999; pointer-events: none;
+      z-index: 999; pointer-events: none; white-space: nowrap;
     }
     #toast.show { opacity: 1; }
   </style>
@@ -320,14 +330,15 @@
   <div class="topbar-right">
     <span id="saveStatus" class="idle">● All saved</span>
     <button class="btn btn-ghost" onclick="openSettings()">⚙ Settings</button>
+    <button class="btn btn-warning" onclick="openMoveModal()">⇄ Move Person</button>
     <button class="btn btn-success" onclick="openAddModal()">＋ Add Person</button>
   </div>
 </div>
 
-<!-- ── GitHub token banner ─────────────────────────────────────────────────── -->
+<!-- ── Token banner ────────────────────────────────────────────────────────── -->
 <div id="tokenBanner">
   <span>🔑 Enter your GitHub token to enable auto-save:</span>
-  <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+  <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"/>
   <button class="btn btn-primary btn-sm" onclick="saveToken()">Save Token</button>
   <button class="btn btn-sm" style="background:#eee;color:#333" onclick="dismissBanner()">Not now</button>
 </div>
@@ -342,50 +353,56 @@
   <button class="filter-btn" onclick="setFilter('band-89',this)">💚 8/9</button>
   <button class="filter-btn" onclick="setFilter('band-726',this)">💙 7/26</button>
   <button class="filter-btn" onclick="setFilter('band-712',this)">💜 7/12</button>
+  <button class="filter-btn" onclick="setFilter('band-custom',this)">🗓 Custom</button>
   <button class="filter-btn" onclick="setFilter('band-hold',this)">⬜ Hold</button>
 </div>
 
 <!-- ── Main ────────────────────────────────────────────────────────────────── -->
 <div class="main">
 
-  <!-- Legend -->
-  <div class="legend">
-    <strong style="color:#444">Start Dates:</strong>
-    <div class="legend-item"><div class="dot d-99"></div>9/6</div>
-    <div class="legend-item"><div class="dot d-823"></div>8/23</div>
-    <div class="legend-item"><div class="dot d-actual"></div>Actual</div>
-    <div class="legend-item"><div class="dot d-89"></div>8/9</div>
-    <div class="legend-item"><div class="dot d-726"></div>7/26</div>
-    <div class="legend-item"><div class="dot d-712"></div>7/12</div>
-    <div class="legend-item"><div class="dot d-hold"></div>Hold</div>
-  </div>
-
   <div class="grid" id="locationGrid"></div>
 
   <div class="hold-card" id="holdCard">
     <div class="hold-card-header">
       <span>⏸ HOLD</span>
-      <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white" onclick="openAddHoldModal()">＋ Add to Hold</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white"
+        onclick="openAddHoldModal()">＋ Add to Hold</button>
     </div>
-    <div class="hold-grid" id="holdGrid"></div>
+    <div id="holdGrid"></div>
   </div>
 
 </div>
 
-<!-- ── Add Person Modal ─────────────────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     ADD PERSON MODAL
+══════════════════════════════════════════════════════════ -->
 <div class="modal-overlay" id="addModal">
   <div class="modal">
     <h2>➕ Add Person to Roster</h2>
+
     <div class="field">
       <label>Full Name</label>
-      <input type="text" id="addName" placeholder="e.g. Jane Smith" />
+      <input type="text" id="addName" placeholder="e.g. Jane Smith"/>
     </div>
+
     <div class="field">
       <label>Location</label>
       <select id="addLocation"></select>
     </div>
+
     <div class="field">
-      <label>Start Date Band</label>
+      <label>Start Date</label>
+      <div class="date-input-group">
+        <input type="date" id="addDatePicker" onchange="syncDateFromPicker('add')"/>
+        <button class="toggle-date-mode" onclick="toggleDateMode('add')" id="addDateToggle" title="Switch to free text">✏️</button>
+        <input type="text" id="addDateText" placeholder="e.g. 8/9→8/23 actual"
+          style="display:none" oninput="syncDateFromText('add')"/>
+      </div>
+      <div class="hint">Pick from calendar or click ✏️ to type a custom label</div>
+    </div>
+
+    <div class="field">
+      <label>Start Date Band <span style="color:#aaa;font-weight:400">(sets the row colour)</span></label>
       <select id="addBand">
         <option value="band-99">💛 9/6</option>
         <option value="band-823">🩷 8/23</option>
@@ -393,12 +410,10 @@
         <option value="band-89">💚 8/9</option>
         <option value="band-726">💙 7/26</option>
         <option value="band-712">💜 7/12</option>
+        <option value="band-custom">🗓 Custom / Other</option>
       </select>
     </div>
-    <div class="field">
-      <label>Date Label <span style="color:#aaa;font-weight:400">(optional override)</span></label>
-      <input type="text" id="addDate" placeholder="e.g. 8/9→8/23 actual" />
-    </div>
+
     <div class="modal-actions">
       <button class="btn" style="background:#eee;color:#333" onclick="closeModals()">Cancel</button>
       <button class="btn btn-success" onclick="submitAddPerson()">Add Person</button>
@@ -406,18 +421,23 @@
   </div>
 </div>
 
-<!-- ── Add Hold Modal ───────────────────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     ADD TO HOLD MODAL
+══════════════════════════════════════════════════════════ -->
 <div class="modal-overlay" id="holdModal">
   <div class="modal">
     <h2>⏸ Add to Hold</h2>
+
     <div class="field">
       <label>Full Name</label>
-      <input type="text" id="holdName" placeholder="e.g. Jane Smith" />
+      <input type="text" id="holdName" placeholder="e.g. Jane Smith"/>
     </div>
+
     <div class="field">
       <label>Location</label>
       <select id="holdLocation"></select>
     </div>
+
     <div class="modal-actions">
       <button class="btn" style="background:#eee;color:#333" onclick="closeModals()">Cancel</button>
       <button class="btn btn-primary" onclick="submitAddHold()">Add to Hold</button>
@@ -425,21 +445,101 @@
   </div>
 </div>
 
-<!-- ── Settings Modal ───────────────────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     MOVE PERSON MODAL  (roster ↔ hold)
+══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="moveModal">
+  <div class="modal">
+    <h2>⇄ Move Person</h2>
+
+    <!-- Direction tabs -->
+    <div style="display:flex;gap:6px;margin-bottom:14px;">
+      <button class="btn btn-primary" id="tabToHold"
+        onclick="switchMoveTab('toHold')" style="flex:1">
+        Roster → Hold
+      </button>
+      <button class="btn" id="tabToRoster"
+        onclick="switchMoveTab('toRoster')"
+        style="flex:1;background:#eee;color:#333">
+        Hold → Roster
+      </button>
+    </div>
+
+    <!-- Roster → Hold -->
+    <div id="panelToHold">
+      <div class="field">
+        <label>Filter by Location</label>
+        <select id="moveFromLoc" onchange="renderMoveFromList()">
+          <option value="">All Locations</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Select Person</label>
+        <div class="person-pick-list" id="moveFromList"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" style="background:#eee;color:#333" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-warning" onclick="submitMoveToHold()">⏸ Move to Hold</button>
+      </div>
+    </div>
+
+    <!-- Hold → Roster -->
+    <div id="panelToRoster" style="display:none">
+      <div class="field">
+        <label>Select Person from Hold</label>
+        <div class="person-pick-list" id="moveHoldList"></div>
+      </div>
+      <div class="field">
+        <label>Move to Location</label>
+        <select id="moveToLoc"></select>
+      </div>
+      <div class="field">
+        <label>Start Date</label>
+        <div class="date-input-group">
+          <input type="date" id="moveDatePicker" onchange="syncDateFromPicker('move')"/>
+          <button class="toggle-date-mode" onclick="toggleDateMode('move')" id="moveDateToggle" title="Switch to free text">✏️</button>
+          <input type="text" id="moveDateText" placeholder="e.g. 8/9→8/23 actual"
+            style="display:none" oninput="syncDateFromText('move')"/>
+        </div>
+        <div class="hint">Pick from calendar or click ✏️ to type a custom label</div>
+      </div>
+      <div class="field">
+        <label>Start Date Band</label>
+        <select id="moveBand">
+          <option value="band-99">💛 9/6</option>
+          <option value="band-823">🩷 8/23</option>
+          <option value="band-actual">🟠 Actual</option>
+          <option value="band-89">💚 8/9</option>
+          <option value="band-726">💙 7/26</option>
+          <option value="band-712">💜 7/12</option>
+          <option value="band-custom">🗓 Custom / Other</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" style="background:#eee;color:#333" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-success" onclick="submitMoveToRoster()">✅ Move to Roster</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SETTINGS MODAL
+══════════════════════════════════════════════════════════ -->
 <div class="modal-overlay" id="settingsModal">
   <div class="modal">
     <h2>⚙ Settings</h2>
     <div class="field">
       <label>GitHub Token (for auto-save)</label>
-      <input type="password" id="settingsToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+      <input type="password" id="settingsToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"/>
     </div>
     <div class="field">
       <label>GitHub Username</label>
-      <input type="text" id="settingsUser" placeholder="your-github-username" />
+      <input type="text" id="settingsUser" placeholder="your-github-username"/>
     </div>
     <div class="field">
       <label>Repository Name</label>
-      <input type="text" id="settingsRepo" placeholder="roster-tracker" />
+      <input type="text" id="settingsRepo" placeholder="roster-tracker"/>
     </div>
     <div class="modal-actions">
       <button class="btn" style="background:#eee;color:#333" onclick="closeModals()">Cancel</button>
@@ -452,41 +552,119 @@
 <div id="toast"></div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════
    STATE
-═══════════════════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════ */
 let DATA = { locations: [], roster: [], hold: [], meta: { nextId: 1 } };
 let activeFilter = 'all';
-let fileSHA = null; // GitHub needs the current file SHA to update
+let fileSHA = null;
 
-const BAND_ORDER  = ['band-99','band-823','band-actual','band-89','band-726','band-712'];
-const BAND_LABEL  = { 'band-99':'9/6','band-823':'8/23','band-actual':'Actual','band-89':'8/9','band-726':'7/26','band-712':'7/12','band-hold':'Hold' };
-const BAND_DOT    = { 'band-99':'d-99','band-823':'d-823','band-actual':'d-actual','band-89':'d-89','band-726':'d-726','band-712':'d-712','band-hold':'d-hold' };
-const BAND_TINT   = { 'band-99':'tint-99','band-823':'tint-823','band-actual':'tint-actual','band-89':'tint-89','band-726':'tint-726','band-712':'tint-712' };
+const BAND_ORDER  = ['band-99','band-823','band-actual','band-89','band-726','band-712','band-custom'];
+const BAND_LABEL  = {
+  'band-99':'9/6','band-823':'8/23','band-actual':'Actual',
+  'band-89':'8/9','band-726':'7/26','band-712':'7/12',
+  'band-custom':'Custom','band-hold':'Hold'
+};
+const BAND_DOT  = {
+  'band-99':'d-99','band-823':'d-823','band-actual':'d-actual',
+  'band-89':'d-89','band-726':'d-726','band-712':'d-712',
+  'band-custom':'d-custom','band-hold':'d-hold'
+};
+const BAND_TINT = {
+  'band-99':'tint-99','band-823':'tint-823','band-actual':'tint-actual',
+  'band-89':'tint-89','band-726':'tint-726','band-712':'tint-712','band-custom':'tint-custom'
+};
 
-/* ═══════════════════════════════════════════════════════════════════
-   GITHUB SETTINGS  (stored in localStorage)
-═══════════════════════════════════════════════════════════════════ */
-function ghSettings() {
-  return {
-    token: localStorage.getItem('gh_token')  || '',
-    user:  localStorage.getItem('gh_user')   || '',
-    repo:  localStorage.getItem('gh_repo')   || 'roster-tracker',
-  };
+/* ═══════════════════════════════════════════════════
+   DATE MODE TOGGLE  (calendar ↔ free text)
+═══════════════════════════════════════════════════ */
+const dateModes = { add: 'picker', move: 'picker' };
+
+function toggleDateMode(prefix) {
+  const picker = document.getElementById(prefix + 'DatePicker');
+  const text   = document.getElementById(prefix + 'DateText');
+  const btn    = document.getElementById(prefix + 'DateToggle');
+
+  if (dateModes[prefix] === 'picker') {
+    dateModes[prefix] = 'text';
+    picker.style.display = 'none';
+    text.style.display   = '';
+    btn.textContent      = '📅';
+    btn.title            = 'Switch to calendar';
+    text.focus();
+  } else {
+    dateModes[prefix] = 'picker';
+    text.style.display   = 'none';
+    picker.style.display = '';
+    btn.textContent      = '✏️';
+    btn.title            = 'Switch to free text';
+  }
 }
 
-function saveToken() {
-  const val = document.getElementById('tokenInput').value.trim();
+// Format date picker value (YYYY-MM-DD) → display (M/D/YYYY)
+function formatPickerDate(val) {
+  if (!val) return '';
+  const [y, m, d] = val.split('-');
+  return `${parseInt(m)}/${parseInt(d)}/${y}`;
+}
+
+function syncDateFromPicker(prefix) {
+  // auto-select band based on date if it matches a known date
+  const val = document.getElementById(prefix + 'DatePicker').value;
   if (!val) return;
-  localStorage.setItem('gh_token', val);
+  const display = formatPickerDate(val);
+  // try to auto-match band
+  const [, m, d] = val.split('-').map(Number);
+  const key = `${m}/${d}`;
+  const autoMap = { '9/6':'band-99','8/23':'band-823','8/9':'band-89','7/26':'band-726','7/12':'band-712' };
+  const bandSel = document.getElementById(prefix + 'Band');
+  if (bandSel && autoMap[key]) bandSel.value = autoMap[key];
+}
+
+function syncDateFromText(prefix) {
+  // When typing, try to auto-detect band
+  const val = document.getElementById(prefix + 'DateText').value.trim();
+  const bandSel = document.getElementById(prefix + 'Band');
+  if (!bandSel || !val) return;
+  if (val.includes('actual')) { bandSel.value = 'band-actual'; return; }
+  const autoMap = { '9/6':'band-99','8/23':'band-823','8/9':'band-89','7/26':'band-726','7/12':'band-712' };
+  Object.entries(autoMap).forEach(([k, v]) => { if (val.startsWith(k)) bandSel.value = v; });
+}
+
+function getDateValue(prefix) {
+  if (dateModes[prefix] === 'picker') {
+    const v = document.getElementById(prefix + 'DatePicker').value;
+    return formatPickerDate(v) || '';
+  } else {
+    return document.getElementById(prefix + 'DateText').value.trim();
+  }
+}
+
+function resetDateInputs(prefix) {
+  document.getElementById(prefix + 'DatePicker').value = '';
+  document.getElementById(prefix + 'DateText').value   = '';
+  // reset to picker mode
+  if (dateModes[prefix] === 'text') toggleDateMode(prefix);
+}
+
+/* ═══════════════════════════════════════════════════
+   GITHUB SETTINGS
+═══════════════════════════════════════════════════ */
+function ghSettings() {
+  return {
+    token: localStorage.getItem('gh_token') || '',
+    user:  localStorage.getItem('gh_user')  || '',
+    repo:  localStorage.getItem('gh_repo')  || 'roster-tracker',
+  };
+}
+function saveToken() {
+  const v = document.getElementById('tokenInput').value.trim();
+  if (!v) return;
+  localStorage.setItem('gh_token', v);
   dismissBanner();
   toast('✅ Token saved — auto-save enabled!');
 }
-
-function dismissBanner() {
-  document.getElementById('tokenBanner').classList.add('hidden');
-}
-
+function dismissBanner() { document.getElementById('tokenBanner').classList.add('hidden'); }
 function openSettings() {
   const s = ghSettings();
   document.getElementById('settingsToken').value = s.token;
@@ -494,7 +672,6 @@ function openSettings() {
   document.getElementById('settingsRepo').value  = s.repo;
   document.getElementById('settingsModal').classList.add('open');
 }
-
 function saveSettings() {
   localStorage.setItem('gh_token', document.getElementById('settingsToken').value.trim());
   localStorage.setItem('gh_user',  document.getElementById('settingsUser').value.trim());
@@ -503,12 +680,11 @@ function saveSettings() {
   toast('✅ Settings saved');
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   LOAD DATA  — fetch data.json (with SHA for updates)
-═══════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════
+   LOAD / SAVE
+═══════════════════════════════════════════════════ */
 async function loadData() {
   try {
-    // Try GitHub API first (gets SHA needed for updates)
     const s = ghSettings();
     if (s.token && s.user && s.repo) {
       const res = await fetch(
@@ -518,97 +694,68 @@ async function loadData() {
       if (res.ok) {
         const json = await res.json();
         fileSHA = json.sha;
-        DATA = JSON.parse(atob(json.content.replace(/\n/g, '')));
-        render();
-        return;
+        DATA = JSON.parse(atob(json.content.replace(/\n/g,'')));
+        render(); return;
       }
     }
-    // Fallback: plain fetch (no SHA, save won't work but read works)
     const res = await fetch('data.json?t=' + Date.now());
     DATA = await res.json();
     render();
-  } catch (e) {
-    console.error('Failed to load data:', e);
-    toast('⚠️ Could not load roster data');
-  }
+  } catch(e) { toast('⚠️ Could not load roster data'); }
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   SAVE DATA  — commits data.json back to GitHub
-═══════════════════════════════════════════════════════════════════ */
 async function saveData() {
   const s = ghSettings();
   if (!s.token || !s.user || !s.repo) {
-    setStatus('error', '⚠ Set GitHub token in ⚙ Settings to enable auto-save');
+    setStatus('error','⚠ Set GitHub token in ⚙ Settings');
     return;
   }
-
-  setStatus('saving', '⟳ Saving…');
+  setStatus('saving','⟳ Saving…');
   DATA.meta.lastUpdated = new Date().toISOString().split('T')[0];
-
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(DATA, null, 2))));
   const body = {
     message: `📋 Roster update — ${new Date().toLocaleString()}`,
     content,
     ...(fileSHA ? { sha: fileSHA } : {}),
   };
-
   try {
     const res = await fetch(
       `https://api.github.com/repos/${s.user}/${s.repo}/contents/data.json`,
-      {
-        method: 'PUT',
-        headers: {
-          Authorization: `token ${s.token}`,
-          Accept: 'application/vnd.github.v3+json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-      }
+      { method:'PUT', headers:{
+          Authorization:`token ${s.token}`,
+          Accept:'application/vnd.github.v3+json',
+          'Content-Type':'application/json'
+        }, body: JSON.stringify(body) }
     );
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.message);
-    }
-
-    const json = await res.json();
-    fileSHA = json.content.sha;
-    setStatus('saved', '✓ Saved');
-    setTimeout(() => setStatus('idle', '● All saved'), 3000);
-    toast('✅ Roster saved & published!');
-  } catch (e) {
-    setStatus('error', '✗ Save failed');
+    if (!res.ok) throw new Error((await res.json()).message);
+    fileSHA = (await res.json()).content.sha;
+    setStatus('saved','✓ Saved');
+    setTimeout(() => setStatus('idle','● All saved'), 3000);
+    toast('✅ Saved & published!');
+  } catch(e) {
+    setStatus('error','✗ Save failed');
     toast('❌ Save failed: ' + e.message);
-    console.error(e);
   }
 }
 
 function setStatus(state, text) {
   const el = document.getElementById('saveStatus');
-  el.className = state;
-  el.textContent = text;
+  el.className = state; el.textContent = text;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════
    RENDER
-═══════════════════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════ */
 function render() {
   renderLocations();
   renderHold();
   populateLocationSelects();
-
-  // Show/hide token banner
   const s = ghSettings();
-  if (!s.token) {
-    document.getElementById('tokenBanner').classList.remove('hidden');
-  } else {
-    document.getElementById('tokenBanner').classList.add('hidden');
-  }
+  document.getElementById('tokenBanner').classList.toggle('hidden', !!s.token);
 }
 
-function coreCap(location) {
-  return DATA.roster.filter(p => p.location === location && p.band === 'band-89').length;
+function coreCap(loc) {
+  return DATA.roster.filter(p => p.location === loc && p.band === 'band-89').length;
 }
 
 function renderLocations() {
@@ -617,39 +764,27 @@ function renderLocations() {
 
   DATA.locations.forEach(locName => {
     const people = DATA.roster.filter(p => p.location === locName);
+    const visible = activeFilter === 'all' ? people : people.filter(p => p.band === activeFilter);
 
-    // Apply band filter
-    const visiblePeople = activeFilter === 'all'
-      ? people
-      : people.filter(p => p.band === activeFilter);
-
-    if (activeFilter !== 'all' && visiblePeople.length === 0) return;
-
-    // Group by band
     const grouped = {};
-    people.forEach(p => {
-      if (!grouped[p.band]) grouped[p.band] = [];
-      grouped[p.band].push(p);
-    });
-
-    const card = document.createElement('div');
-    card.className = 'loc-card';
+    people.forEach(p => { if (!grouped[p.band]) grouped[p.band] = []; grouped[p.band].push(p); });
 
     let bodyHTML = '';
+    let hasVisible = false;
     BAND_ORDER.forEach(band => {
       if (!grouped[band]) return;
       if (activeFilter !== 'all' && band !== activeFilter) return;
-
+      hasVisible = true;
       bodyHTML += `<div class="band-label">${BAND_LABEL[band]}</div>`;
       grouped[band].forEach(p => {
         bodyHTML += `
-          <div class="person-row ${BAND_TINT[band] || ''}" data-id="${p.id}" data-band="${p.band}">
-            <div class="dot ${BAND_DOT[p.band] || ''}"></div>
+          <div class="person-row ${BAND_TINT[p.band]||''}">
+            <div class="dot ${BAND_DOT[p.band]||''}"></div>
             <span class="pname">${p.name}</span>
             <span class="pdate">${p.date}</span>
             <div class="person-actions">
-              <button class="btn btn-sm" style="background:#fff3e0;color:#e65100" title="Move to Hold"
-                onclick="moveToHold(${p.id})">⏸</button>
+              <button class="btn btn-sm btn-warning" title="Move to Hold"
+                onclick="quickMoveToHold(${p.id})">⏸</button>
               <button class="btn btn-sm btn-danger" title="Remove"
                 onclick="removePerson(${p.id})">✕</button>
             </div>
@@ -657,6 +792,11 @@ function renderLocations() {
       });
     });
 
+    if (people.length === 0) bodyHTML = `<div class="empty-loc">No one added yet</div>`;
+    else if (!hasVisible) bodyHTML = `<div class="empty-loc">No people for this filter</div>`;
+
+    const card = document.createElement('div');
+    card.className = 'loc-card';
     card.innerHTML = `
       <div class="loc-card-header">
         <span class="loc-name">📍 ${locName}</span>
@@ -673,16 +813,20 @@ function renderHold() {
   grid.innerHTML = '';
 
   if (activeFilter !== 'all' && activeFilter !== 'band-hold') {
-    card.style.display = 'none';
-    return;
+    card.style.display = 'none'; return;
   }
   card.style.display = '';
 
+  if (DATA.hold.length === 0) {
+    grid.innerHTML = '<div class="hold-empty">No one on hold</div>';
+    return;
+  }
+
   const byLoc = {};
-  DATA.hold.forEach(p => {
-    if (!byLoc[p.location]) byLoc[p.location] = [];
-    byLoc[p.location].push(p);
-  });
+  DATA.hold.forEach(p => { if (!byLoc[p.location]) byLoc[p.location] = []; byLoc[p.location].push(p); });
+
+  const holdGrid = document.createElement('div');
+  holdGrid.className = 'hold-grid';
 
   DATA.locations.forEach(loc => {
     if (!byLoc[loc]) return;
@@ -690,26 +834,35 @@ function renderHold() {
     col.className = 'hold-col';
     col.innerHTML = `<div class="hold-col-title">📍 ${loc}</div>` +
       byLoc[loc].map(p => `
-        <div class="hold-person" title="Click to remove from hold" onclick="removeHold(${p.id})">
-          <div class="dot d-hold"></div>${p.name}
+        <div class="hold-person">
+          <div class="dot d-hold"></div>
+          <span class="hold-person-name">${p.name}</span>
+          <div class="hold-actions">
+            <button class="btn btn-sm btn-success" title="Move to Roster"
+              onclick="quickMoveToRoster(${p.id})">→</button>
+            <button class="btn btn-sm btn-danger" title="Remove"
+              onclick="removeHold(${p.id})">✕</button>
+          </div>
         </div>`).join('');
-    grid.appendChild(col);
+    holdGrid.appendChild(col);
   });
+
+  grid.appendChild(holdGrid);
 }
 
 function populateLocationSelects() {
-  ['addLocation','holdLocation'].forEach(id => {
+  ['addLocation','holdLocation','moveFromLoc','moveToLoc'].forEach(id => {
     const sel = document.getElementById(id);
     if (!sel) return;
-    sel.innerHTML = DATA.locations.map(l =>
-      `<option value="${l}">${l}</option>`
-    ).join('');
+    const isFilter = id === 'moveFromLoc';
+    sel.innerHTML = (isFilter ? '<option value="">All Locations</option>' : '') +
+      DATA.locations.map(l => `<option value="${l}">${l}</option>`).join('');
   });
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   ACTIONS
-═══════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════
+   FILTER
+═══════════════════════════════════════════════════ */
 function setFilter(band, btn) {
   activeFilter = band;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -718,53 +871,148 @@ function setFilter(band, btn) {
   renderHold();
 }
 
+/* ═══════════════════════════════════════════════════
+   ADD PERSON
+═══════════════════════════════════════════════════ */
 function openAddModal() {
   populateLocationSelects();
+  resetDateInputs('add');
+  document.getElementById('addName').value = '';
   document.getElementById('addModal').classList.add('open');
-}
-
-function openAddHoldModal() {
-  populateLocationSelects();
-  document.getElementById('holdModal').classList.add('open');
-}
-
-function closeModals() {
-  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+  setTimeout(() => document.getElementById('addName').focus(), 100);
 }
 
 function submitAddPerson() {
   const name     = document.getElementById('addName').value.trim();
   const location = document.getElementById('addLocation').value;
   const band     = document.getElementById('addBand').value;
-  const dateOverride = document.getElementById('addDate').value.trim();
-  const date     = dateOverride || BAND_LABEL[band];
-
+  const date     = getDateValue('add') || BAND_LABEL[band];
   if (!name) { toast('⚠️ Please enter a name'); return; }
-
   DATA.roster.push({ id: DATA.meta.nextId++, name, location, date, band });
   closeModals();
-  document.getElementById('addName').value = '';
-  document.getElementById('addDate').value = '';
   render();
   saveData();
   toast(`✅ ${name} added to ${location}`);
 }
 
+/* ═══════════════════════════════════════════════════
+   ADD TO HOLD
+═══════════════════════════════════════════════════ */
+function openAddHoldModal() {
+  populateLocationSelects();
+  document.getElementById('holdName').value = '';
+  document.getElementById('holdModal').classList.add('open');
+  setTimeout(() => document.getElementById('holdName').focus(), 100);
+}
+
 function submitAddHold() {
   const name     = document.getElementById('holdName').value.trim();
   const location = document.getElementById('holdLocation').value;
-
   if (!name) { toast('⚠️ Please enter a name'); return; }
-
   DATA.hold.push({ id: DATA.meta.nextId++, name, location });
   closeModals();
-  document.getElementById('holdName').value = '';
   render();
   saveData();
   toast(`⏸ ${name} added to Hold`);
 }
 
-function moveToHold(id) {
+/* ═══════════════════════════════════════════════════
+   MOVE PERSON MODAL
+═══════════════════════════════════════════════════ */
+let moveTab = 'toHold';
+
+function openMoveModal() {
+  populateLocationSelects();
+  switchMoveTab('toHold');
+  document.getElementById('moveModal').classList.add('open');
+}
+
+function switchMoveTab(tab) {
+  moveTab = tab;
+  document.getElementById('panelToHold').style.display   = tab === 'toHold'   ? '' : 'none';
+  document.getElementById('panelToRoster').style.display = tab === 'toRoster' ? '' : 'none';
+
+  const btnHold    = document.getElementById('tabToHold');
+  const btnRoster  = document.getElementById('tabToRoster');
+  if (tab === 'toHold') {
+    btnHold.className   = 'btn btn-primary'; btnHold.style.flex = '1';
+    btnRoster.className = 'btn'; btnRoster.style = 'flex:1;background:#eee;color:#333';
+    renderMoveFromList();
+  } else {
+    btnRoster.className = 'btn btn-primary'; btnRoster.style.flex = '1';
+    btnHold.className   = 'btn'; btnHold.style = 'flex:1;background:#eee;color:#333';
+    renderMoveHoldList();
+    resetDateInputs('move');
+  }
+}
+
+function renderMoveFromList() {
+  const locFilter = document.getElementById('moveFromLoc').value;
+  const list = document.getElementById('moveFromList');
+  const people = DATA.roster.filter(p => !locFilter || p.location === locFilter);
+
+  if (!people.length) {
+    list.innerHTML = '<div style="padding:14px;color:#aaa;font-size:11px;text-align:center">No people found</div>';
+    return;
+  }
+  list.innerHTML = people.map(p => `
+    <label class="person-pick-item">
+      <input type="radio" name="moveFrom" value="${p.id}"/>
+      <span class="pick-name">${p.name}</span>
+      <span class="pick-loc">${p.location} · ${p.date}</span>
+    </label>`).join('');
+}
+
+function renderMoveHoldList() {
+  const list = document.getElementById('moveHoldList');
+  if (!DATA.hold.length) {
+    list.innerHTML = '<div style="padding:14px;color:#aaa;font-size:11px;text-align:center">Hold list is empty</div>';
+    return;
+  }
+  list.innerHTML = DATA.hold.map(p => `
+    <label class="person-pick-item">
+      <input type="radio" name="moveHold" value="${p.id}"/>
+      <span class="pick-name">${p.name}</span>
+      <span class="pick-loc">${p.location}</span>
+    </label>`).join('');
+}
+
+function submitMoveToHold() {
+  const checked = document.querySelector('input[name="moveFrom"]:checked');
+  if (!checked) { toast('⚠️ Select a person first'); return; }
+  const id = parseInt(checked.value);
+  const idx = DATA.roster.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  const [person] = DATA.roster.splice(idx, 1);
+  DATA.hold.push({ id: DATA.meta.nextId++, name: person.name, location: person.location });
+  closeModals();
+  render();
+  saveData();
+  toast(`⏸ ${person.name} moved to Hold`);
+}
+
+function submitMoveToRoster() {
+  const checked = document.querySelector('input[name="moveHold"]:checked');
+  if (!checked) { toast('⚠️ Select a person first'); return; }
+  const id       = parseInt(checked.value);
+  const location = document.getElementById('moveToLoc').value;
+  const band     = document.getElementById('moveBand').value;
+  const date     = getDateValue('move') || BAND_LABEL[band];
+
+  const idx = DATA.hold.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  const [person] = DATA.hold.splice(idx, 1);
+  DATA.roster.push({ id: DATA.meta.nextId++, name: person.name, location, date, band });
+  closeModals();
+  render();
+  saveData();
+  toast(`✅ ${person.name} moved to ${location} roster`);
+}
+
+/* ═══════════════════════════════════════════════════
+   QUICK ACTIONS  (hover buttons on rows)
+═══════════════════════════════════════════════════ */
+function quickMoveToHold(id) {
   const idx = DATA.roster.findIndex(p => p.id === id);
   if (idx === -1) return;
   const [person] = DATA.roster.splice(idx, 1);
@@ -774,29 +1022,47 @@ function moveToHold(id) {
   toast(`⏸ ${person.name} moved to Hold`);
 }
 
+function quickMoveToRoster(id) {
+  // Opens the move modal pre-selected on this hold person
+  populateLocationSelects();
+  switchMoveTab('toRoster');
+  document.getElementById('moveModal').classList.add('open');
+  // Pre-select the person
+  setTimeout(() => {
+    const radio = document.querySelector(`input[name="moveHold"][value="${id}"]`);
+    if (radio) radio.checked = true;
+  }, 50);
+}
+
 function removePerson(id) {
   const person = DATA.roster.find(p => p.id === id);
-  if (!person) return;
-  if (!confirm(`Remove ${person.name} from the roster?`)) return;
+  if (!person || !confirm(`Remove ${person.name} from the roster?`)) return;
   DATA.roster = DATA.roster.filter(p => p.id !== id);
-  render();
-  saveData();
+  render(); saveData();
   toast(`🗑 ${person.name} removed`);
 }
 
 function removeHold(id) {
   const person = DATA.hold.find(p => p.id === id);
-  if (!person) return;
-  if (!confirm(`Remove ${person.name} from Hold?`)) return;
+  if (!person || !confirm(`Remove ${person.name} from Hold?`)) return;
   DATA.hold = DATA.hold.filter(p => p.id !== id);
-  render();
-  saveData();
-  toast(`✅ ${person.name} removed from Hold`);
+  render(); saveData();
+  toast(`🗑 ${person.name} removed from Hold`);
 }
 
-/* ═══════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════
+   MODALS
+═══════════════════════════════════════════════════ */
+function closeModals() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModals(); });
+});
+
+/* ═══════════════════════════════════════════════════
    TOAST
-═══════════════════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════ */
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -804,18 +1070,9 @@ function toast(msg) {
   setTimeout(() => el.classList.remove('show'), 3000);
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   CLOSE modal on backdrop click
-═══════════════════════════════════════════════════════════════════ */
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
-  overlay.addEventListener('click', e => {
-    if (e.target === overlay) closeModals();
-  });
-});
-
-/* ═══════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════
    INIT
-═══════════════════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════ */
 loadData();
 </script>
 </body>
