@@ -367,10 +367,10 @@
 </div>
 
 <!-- ── Token banner ────────────────────────────────────────────────────────── -->
-<div id="tokenBanner">
-  <span>🔑 Enter your GitHub token to enable auto-save:</span>
-  <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"/>
-  <button class="btn btn-primary btn-sm" onclick="saveToken()">Save Token</button>
+<div id="tokenBanner" class="hidden">
+  <span>⚙️ Paste your Worker URL to enable collaborative saving:</span>
+  <input type="text" id="tokenInput" placeholder="https://roster-proxy.your-name.workers.dev"/>
+  <button class="btn btn-primary btn-sm" onclick="saveToken()">Save</button>
   <button class="btn btn-sm" style="background:#eee;color:#333" onclick="dismissBanner()">Not now</button>
 </div>
 
@@ -524,16 +524,9 @@
   <div class="modal">
     <h2>⚙ Settings</h2>
     <div class="field">
-      <label>GitHub Token (for auto-save)</label>
-      <input type="password" id="settingsToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"/>
-    </div>
-    <div class="field">
-      <label>GitHub Username</label>
-      <input type="text" id="settingsUser" placeholder="your-github-username"/>
-    </div>
-    <div class="field">
-      <label>Repository Name</label>
-      <input type="text" id="settingsRepo" placeholder="roster-tracker"/>
+      <label>Worker URL <span style="color:#aaa;font-weight:400">(from Cloudflare Workers)</span></label>
+      <input type="text" id="settingsWorker" placeholder="https://roster-proxy.your-name.workers.dev"/>
+      <div class="hint">Everyone uses the same URL — no token needed</div>
     </div>
     <div class="modal-actions">
       <button class="btn" style="background:#eee;color:#333" onclick="closeModals()">Cancel</button>
@@ -642,87 +635,61 @@ function resetDateInputs(prefix) {
 }
 
 /* ═══════════════════════════════════════════════════
-   GITHUB SETTINGS
+   SETTINGS
 ═══════════════════════════════════════════════════ */
-function ghSettings() {
-  return {
-    token: localStorage.getItem('gh_token') || '',
-    user:  localStorage.getItem('gh_user')  || '',
-    repo:  localStorage.getItem('gh_repo')  || 'roster-tracker',
-  };
-}
 function saveToken() {
   const v = document.getElementById('tokenInput').value.trim();
   if (!v) return;
-  localStorage.setItem('gh_token', v);
-  dismissBanner();
-  toast('✅ Token saved — auto-save enabled!');
+  localStorage.setItem('worker_url', v);
+  location.reload();
 }
 function dismissBanner() { document.getElementById('tokenBanner').classList.add('hidden'); }
+function showWorkerBanner() { document.getElementById('tokenBanner').classList.remove('hidden'); }
 function openSettings() {
-  const s = ghSettings();
-  document.getElementById('settingsToken').value = s.token;
-  document.getElementById('settingsUser').value  = s.user;
-  document.getElementById('settingsRepo').value  = s.repo;
+  document.getElementById('settingsWorker').value = localStorage.getItem('worker_url') || '';
   document.getElementById('settingsModal').classList.add('open');
 }
 function saveSettings() {
-  localStorage.setItem('gh_token', document.getElementById('settingsToken').value.trim());
-  localStorage.setItem('gh_user',  document.getElementById('settingsUser').value.trim());
-  localStorage.setItem('gh_repo',  document.getElementById('settingsRepo').value.trim());
+  const url = document.getElementById('settingsWorker').value.trim();
+  localStorage.setItem('worker_url', url);
   closeModals();
-  toast('✅ Settings saved');
+  location.reload();
 }
 
 /* ═══════════════════════════════════════════════════
-   LOAD / SAVE
+   WORKER URL  — set this once, no token needed for users
+═══════════════════════════════════════════════════ */
+const WORKER_URL = localStorage.getItem('worker_url') || '';
+
+/* ═══════════════════════════════════════════════════
+   LOAD / SAVE  — via Cloudflare Worker (no token needed)
 ═══════════════════════════════════════════════════ */
 async function loadData() {
   try {
-    const s = ghSettings();
-    if (s.token && s.user && s.repo) {
-      const res = await fetch(
-        `https://api.github.com/repos/${s.user}/${s.repo}/contents/data.json`,
-        { headers: { Authorization: `token ${s.token}`, Accept: 'application/vnd.github.v3+json' } }
-      );
-      if (res.ok) {
-        const json = await res.json();
-        fileSHA = json.sha;
-        DATA = JSON.parse(atob(json.content.replace(/\n/g,'')));
-        render(); return;
-      }
-    }
-    const res = await fetch('data.json?t=' + Date.now());
+    if (!WORKER_URL) { showWorkerBanner(); return; }
+    const res = await fetch(WORKER_URL, { method: 'GET' });
+    if (!res.ok) throw new Error('Worker fetch failed');
+    fileSHA = res.headers.get('X-File-SHA');
     DATA = await res.json();
     render();
-  } catch(e) { toast('⚠️ Could not load roster data'); }
+  } catch(e) {
+    toast('⚠️ Could not load roster data — check Worker URL in ⚙ Settings');
+  }
 }
 
 async function saveData() {
-  const s = ghSettings();
-  if (!s.token || !s.user || !s.repo) {
-    setStatus('error','⚠ Set GitHub token in ⚙ Settings');
-    return;
-  }
+  if (!WORKER_URL) { showWorkerBanner(); return; }
   setStatus('saving','⟳ Saving…');
   DATA.meta.lastUpdated = new Date().toISOString().split('T')[0];
-  const content = btoa(unescape(encodeURIComponent(JSON.stringify(DATA, null, 2))));
-  const body = {
-    message: `📋 Roster update — ${new Date().toLocaleString()}`,
-    content,
-    ...(fileSHA ? { sha: fileSHA } : {}),
-  };
   try {
-    const res = await fetch(
-      `https://api.github.com/repos/${s.user}/${s.repo}/contents/data.json`,
-      { method:'PUT', headers:{
-          Authorization:`token ${s.token}`,
-          Accept:'application/vnd.github.v3+json',
-          'Content-Type':'application/json'
-        }, body: JSON.stringify(body) }
-    );
-    if (!res.ok) throw new Error((await res.json()).message);
-    fileSHA = (await res.json()).content.sha;
+    const res = await fetch(WORKER_URL, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sha: fileSHA, data: DATA }),
+    });
+    if (!res.ok) throw new Error((await res.json()).error);
+    const json = await res.json();
+    fileSHA = json.sha;
     setStatus('saved','✓ Saved');
     setTimeout(() => setStatus('idle','● All saved'), 3000);
     toast('✅ Saved & published!');
@@ -744,8 +711,6 @@ function render() {
   renderLocations();
   renderHold();
   populateLocationSelects();
-  const s = ghSettings();
-  document.getElementById('tokenBanner').classList.toggle('hidden', !!s.token);
 }
 
 function storeCount(loc) {
