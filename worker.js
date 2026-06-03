@@ -6,9 +6,10 @@
 //   GH_REPO   → roster-tracker
 
 const CORS = {
-  'Access-Control-Allow-Origin':  '*',
-  'Access-Control-Allow-Methods': 'GET, PUT, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Origin':   '*',
+  'Access-Control-Allow-Methods':  'GET, PUT, OPTIONS',
+  'Access-Control-Allow-Headers':  'Content-Type',
+  'Access-Control-Expose-Headers': 'X-File-SHA',
 };
 
 export default {
